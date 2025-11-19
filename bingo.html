@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bs">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Programerski Bingo</title>
+		<link rel="stylesheet" href="css/izgled.css" type="text/css" />
+		<link rel="icon" href="favicon.ico" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+	</head>
+	<body>
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI" />
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li>
+						<a href="StudentFunZone.html" id="current-link">Student Fun Zone</a>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<div id="bingo">
+			<h1>B I N G O</h1>
+			<p class="subtitle">Pronađi nekoga ko…</p>
+
+			<table>
+				<tr>
+					<td>Koristi Vim.</td>
+					<td>Uči programiranje više od 3 godine.</td>
+					<td>Napisao je skriptu koja mu olakšava život.</td>
+					<td>Preferira backend.</td>
+					<td>Koristi nano.</td>
+				</tr>
+				<tr>
+					<td>Slušao je “lofi coding beats” duže od 10 sati u komadu.</td>
+					<td>Preferira frontend.</td>
+					<td>Commituje bez testiranja.</td>
+					<td>Git mu je svakodnevnica.</td>
+					<td>Napisao je regex duži od 20 karaktera.</td>
+				</tr>
+				<tr>
+					<td>Piše TODO komentare koji nikad neće biti urađeni.</td>
+					<td>Ne voli CSS.</td>
+					<td class="free">SLOBODAN PROSTOR</td>
+					<td>Pushuje direktno na main.</td>
+					<td>Zna barem 3 programska jezika.</td>
+				</tr>
+				<tr>
+					<td>Nikad nije koristio WordPress.</td>
+					<td>Boji se brisati produkcijske podatke.</td>
+					<td>Koristi Git samo iz terminala.</td>
+					<td>Testira kod sa console.log() i ničim drugim.</td>
+					<td>Mrzi raditi s tuđim kodom.</td>
+				</tr>
+				<tr>
+					<td>Koristi light mode.</td>
+					<td>Naučio je programiranje preko memeova.</td>
+					<td>Osvojio je prvo mjesto na hackathonu.</td>
+					<td>Ne voli PHP.</td>
+					<td>Voli pisati dokumentaciju.</td>
+				</tr>
+			</table>
+
+			<div class="instructions">
+				<p>Skupi 5 potpisa zaredom – BINGO!</p>
+				<p>Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+			</div>
+
+			<button id="pdf-btn" onclick="generatePDF()">⬇️ Preuzmi kao PDF</button>
+		</div>
+		<footer>
+			<p>
+				Web programiranje 2025 © Internacionalna poslovno-informaciona akademija
+				Tuzla
+			</p>
+		</footer>
+		<script>
+			function generatePDF() {
+				const element = document.getElementById('bingo');
+				const options = {
+					margin: 1,
+					filename: 'Bingo.pdf',
+					image: { type: 'jpeg', quality: 0.98 },
+					html2canvas: { scale: 2 },
+					jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+				};
+				html2pdf().set(options).from(element).save();
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bs">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Vision Board</title>
+		<link rel="stylesheet" href="css/izgled.css" />
+		<link rel="icon" href="favicon.ico" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.11.0/html2pdf.bundle.min.js"></script>
+	</head>
+	<body>
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI" />
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li>
+						<a href="StudentFunZone.html" id="current-link">Student Fun Zone</a>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<div id="main-container">
+			<h1>Student Fun Zone - Vision Board</h1>
+			<div id="toolbar">
+				<button id="addNoteBtn">+ Bilješka</button>
+				<button id="addImageBtn">+ Slika</button>
+				<button id="addQuoteBtn">+ Citat</button>
+				<button id="saveBtn">Snimi</button>
+				<button id="clearBtn">Očisti ploču</button>
+			</div>
+			<div id="board"></div>
+		</div>
+		<button id="pdf-btn" onclick="generatePDF()">⬇️ Preuzmi kao PDF</button>
+		<footer>
+			<p>
+				Web programiranje 2025 © Internacionalna poslovno-informaciona akademija
+				Tuzla
+			</p>
+		</footer>
+		<script>
+			function generatePDF() {
+				const element = document.getElementById('board');
+				const options = {
+					margin: 1,
+					filename: 'Vision.pdf',
+					image: { type: 'jpeg', quality: 0.98 },
+					html2canvas: { scale: 2 },
+					jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+				};
+				html2pdf().set(options).from(element).save();
+			}
+		</script>
+		<script src="js/vision_board.js"></script>
+	</body>
+</html>

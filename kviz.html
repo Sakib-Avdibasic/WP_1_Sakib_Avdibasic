@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bs">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Kviz</title>
+		<link rel="stylesheet" href="css/izgled.css" />
+		<link rel="icon" href="favicon.ico" />
+	</head>
+	<body>
+		<header>
+			<a href="index.html">
+				<img src="slike/logo-ipi.png" alt="Kursevi IPI" />
+			</a>
+			<nav>
+				<ul>
+					<li><a href="index.html">O kursevima</a></li>
+					<li><a href="popis.html">Popis kurseva</a></li>
+					<li><a href="raspored.html">Raspored kurseva</a></li>
+					<li>
+						<a href="StudentFunZone.html" id="current-link">Student Fun Zone</a>
+					</li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main class="wrap" role="main">
+			<header>
+				<h1>KVIZ</h1>
+				<div class="hr" aria-hidden="true"></div>
+			</header>
+
+			<p class="intro">
+				Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i
+				osnovama weba. Odaberite tačan odgovor(e) za svako pitanje. Neki mogu
+				imati više tačnih opcija.
+			</p>
+
+			<form id="quiz" autocomplete="off" novalidate>
+				<div class="q" id="q1">
+					<h3>1. Šta znaći skraćenica HTML?</h3>
+					<div class="choices">
+						<div class="choice">
+							<input id="q1a" type="radio" name="q1" value="a" />
+							<label for="q1a">HyperText Markup Language</label>
+						</div>
+						<div class="choice">
+							<input id="q1b" type="radio" name="q1" value="b" />
+							<label for="q1b">HighText Markdown Language</label>
+						</div>
+						<div class="choice">
+							<input id="q1c" type="radio" name="q1" value="c" />
+							<label for="q1c">HyperText Makeup Language</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="q" id="q2">
+					<h3>2. Koje se oznake koriste za izradu tabela u HTML-u?</h3>
+					<div class="choices">
+						<div class="choice">
+							<input id="q2a" type="checkbox" name="q2" value="th" />
+							<label for="q2a">&lt;th&gt;</label>
+						</div>
+						<div class="choice">
+							<input id="q2b" type="checkbox" name="q2" value="tc" />
+							<label for="q2b">&lt;tc&gt;</label>
+						</div>
+						<div class="choice">
+							<input id="q2c" type="checkbox" name="q2" value="tr" />
+							<label for="q2c">&lt;tr&gt;</label>
+						</div>
+						<div class="choice">
+							<input id="q2d" type="checkbox" name="q2" value="td" />
+							<label for="q2d">&lt;td&gt;</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="q" id="q3">
+					<h3>3. Koja HTML5 oznaka se preporučuje za navigacijske menije?</h3>
+					<div class="choices">
+						<div class="choice">
+							<input id="q3a" type="radio" name="q3" value="menu" />
+							<label for="q3a">&lt;menu&gt;</label>
+						</div>
+						<div class="choice">
+							<input id="q3b" type="radio" name="q3" value="nav" />
+							<label for="q3b">&lt;nav&gt;</label>
+						</div>
+						<div class="choice">
+							<input id="q3c" type="radio" name="q3" value="navigation" />
+							<label for="q3c">&lt;navigation&gt;</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="q" id="q4">
+					<h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
+					<div class="choices">
+						<div class="choice">
+							<input id="q4a" type="checkbox" name="q4" value="id" />
+							<label for="q4a">id</label>
+						</div>
+						<div class="choice">
+							<input id="q4b" type="checkbox" name="q4" value="category" />
+							<label for="q4b">category</label>
+						</div>
+						<div class="choice">
+							<input id="q4c" type="checkbox" name="q4" value="class" />
+							<label for="q4c">class</label>
+						</div>
+						<div class="choice">
+							<input id="q4d" type="checkbox" name="q4" value="type" />
+							<label for="q4d">type</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="q" id="q5">
+					<h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
+					<div class="choices">
+						<div class="choice">
+							<input id="q5a" type="radio" name="q5" value="a" />
+							<label for="q5a"
+								>&lt;a url="example.com"&gt;Click&lt;/a&gt;</label
+							>
+						</div>
+						<div class="choice">
+							<input id="q5b" type="radio" name="q5" value="b" />
+							<label for="q5b"
+								>&lt;a href="example.com"&gt;Click&lt;/a&gt;</label
+							>
+						</div>
+						<div class="choice">
+							<input id="q5c" type="radio" name="q5" value="c" />
+							<label for="q5c">&lt;link&gt;Click&lt;/link&gt;</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="btn-row">
+					<button type="button" id="check">Provjerite odgovore</button>
+				</div>
+
+				<div
+					id="out"
+					class="result"
+					role="status"
+					aria-live="polite"
+					hidden
+				></div>
+				<p id="explain" class="explain"></p>
+			</form>
+		</main>
+		<footer>
+			<p>
+				Web programiranje 2025 © Internacionalna poslovno-informaciona akademija
+				Tuzla
+			</p>
+		</footer>
+		<script src="js/kviz.js"></script>
+	</body>
+</html>
